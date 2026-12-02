@@ -13,7 +13,8 @@ function TodoList({ tasks, onToggle, onElimina }) {
           task={task}
           onToggle={onToggle}
           onElimina={onElimina}
-        />
+          onModifica={onModifica}
+          />
       ))}
     </ul>
   )
