@@ -2,21 +2,38 @@ import { useState } from 'react'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
 
+const CHIAVE = "todo-tasks"
+
+function caricaStato() {
+  const testo = localStorage.getItem(CHIAVE)
+  if (testo === null) return []
+  return JSON.parse(testo)
+}
+
+function salvaStato(tasks) {
+  localStorage.setItem(CHIAVE, JSON.stringify(tasks))
+}
+
 function App() {
-  const [tasks, setTasks] = useState([])
+  const [tasks, setTasks] = useState(caricaStato)   // la ricetta, senza parentesi
+
+  function aggiorna(nuoviTasks) {
+    setTasks(nuoviTasks)
+    salvaStato(nuoviTasks)        // salvo i task NUOVI, non tasks
+  }
 
   function aggiungiTask(title) {
-    setTasks([...tasks, { id: Date.now(), title: title, completed: false }])  // spread
+    aggiorna([...tasks, { id: Date.now(), title: title, completed: false }])
   }
 
   function toggleTask(id) {
-    setTasks(tasks.map(t =>
-      t.id === id ? { ...t, completed: !t.completed } : t                    // map
+    aggiorna(tasks.map(t =>
+      t.id === id ? { ...t, completed: !t.completed } : t
     ))
   }
 
   function eliminaTask(id) {
-    setTasks(tasks.filter(t => t.id !== id))                                 // filter
+    aggiorna(tasks.filter(t => t.id !== id))
   }
 
   const completati = tasks.filter(t => t.completed).length
