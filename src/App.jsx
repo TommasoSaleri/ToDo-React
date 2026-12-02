@@ -26,6 +26,12 @@ function App() {
     aggiorna([...tasks, { id: Date.now(), title: title, completed: false }])
   }
 
+  function modificaTask(id, nuovoTitolo) {
+    aggiorna(tasks.map(t =>
+      t.id === id ? { ...t, title: nuovoTitolo } : t    // stessa formula di toggleTask
+    ))
+  }
+
   function toggleTask(id) {
     aggiorna(tasks.map(t =>
       t.id === id ? { ...t, completed: !t.completed } : t
