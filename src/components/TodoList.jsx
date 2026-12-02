@@ -1,6 +1,6 @@
 import TodoItem from './TodoItem'
 
-function TodoList({ tasks, onToggle, onElimina }) {
+function TodoList({ tasks, onToggle, onElimina, onModifica }) {
   if (tasks.length === 0) {
     return <p>Nessun task. Aggiungine uno qui sopra.</p>
   }
